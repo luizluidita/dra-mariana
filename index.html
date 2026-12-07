@@ -408,7 +408,16 @@ document.getElementById("f").addEventListener("submit",e=>{
 });
 
 const vv=document.querySelector(".hero video"),sb=document.getElementById("som");
-if(vv&&sb)sb.addEventListener("click",()=>{vv.muted=!vv.muted;sb.textContent=vv.muted?"Ativar som":"Tirar som";if(vv.paused)vv.play().catch(()=>{})});
+if(vv&&sb){
+  let escolheu=false;
+  const rot=()=>{sb.textContent=vv.muted?"Ativar som":"Tirar som"};
+  sb.addEventListener("click",e=>{e.stopPropagation();escolheu=true;vv.muted=!vv.muted;rot();if(vv.paused)vv.play().catch(()=>{})});
+  const liga=()=>{if(escolheu)return;escolheu=true;vv.muted=false;vv.play().then(rot).catch(()=>{vv.muted=true;rot()});tira()};
+  const ev=["pointerup","touchend","keydown","click"];
+  const tira=()=>ev.forEach(n=>document.removeEventListener(n,liga,true));
+  vv.muted=false;
+  vv.play().then(()=>{escolheu=true;rot()}).catch(()=>{vv.muted=true;vv.play().catch(()=>{});rot();ev.forEach(n=>document.addEventListener(n,liga,true))});
+}
 const carinho=b=>{
   if(!b.closest(".dock")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   b.classList.remove("tap");void b.offsetWidth;b.classList.add("tap");
