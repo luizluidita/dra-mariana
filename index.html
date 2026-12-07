@@ -214,6 +214,17 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
 .hero.full .som{top:14px;right:14px;left:auto;bottom:auto;transform:none;z-index:2}
 @media(min-width:900px){.bgv{object-position:50% 25%}.hero.full .txt{padding-bottom:120px}}
 @media(max-width:600px){.hero.full{min-height:88svh}.hero.full .facts{gap:8px}.hero.full .facts>div{flex:1 1 30%;padding:8px 10px;font-size:12.5px}.hero.full .facts b{font-size:15px}}
+
+/* toque carinhoso nos ícones */
+.dock button{position:relative;overflow:visible;transition:transform .18s ease,background .25s}
+.dock button:active{transform:scale(.93)}
+.dock button.tap svg{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}65%{transform:scale(.95) rotate(3deg)}100%{transform:none}}
+.dock .rip{position:absolute;left:50%;top:40%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(214,51,132,.35),rgba(155,93,229,0) 70%);pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.7);opacity:0}}
+.dock .heart{position:absolute;left:50%;top:6px;width:14px;height:14px;margin-left:-7px;pointer-events:none;color:#f06aa8;animation:float .9s ease-out forwards}
+@keyframes float{0%{transform:translateY(0) scale(.4);opacity:0}25%{opacity:1;transform:translateY(-8px) scale(1)}100%{transform:translate(var(--dx,0),-34px) scale(.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dock button.tap svg,.dock .rip,.dock .heart{animation:none;display:none}}
 [hidden]{display:none!important}
 @media(max-width:600px){.navag,.footag{display:none!important}.logo{font-size:20px}}
 </style>
@@ -397,10 +408,18 @@ document.getElementById("f").addEventListener("submit",e=>{
 
 const vv=document.querySelector(".hero video"),sb=document.getElementById("som");
 if(vv&&sb)sb.addEventListener("click",()=>{vv.muted=!vv.muted;sb.textContent=vv.muted?"Ativar som":"Tirar som";if(vv.paused)vv.play().catch(()=>{})});
+const carinho=b=>{
+  if(!b.closest(".dock")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  b.classList.remove("tap");void b.offsetWidth;b.classList.add("tap");
+  const r=document.createElement("span");r.className="rip";b.appendChild(r);setTimeout(()=>r.remove(),650);
+  const h=document.createElement("span");h.className="heart";h.style.setProperty("--dx",(Math.random()*16-8).toFixed(1)+"px");
+  h.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg>';
+  b.appendChild(h);setTimeout(()=>h.remove(),950);
+};
 const dlgs=[...document.querySelectorAll("dialog.sheet")];
 const openD=id=>{const d=document.getElementById(id);if(!d||d.tagName!=="DIALOG")return false;dlgs.forEach(o=>{if(o!==d&&o.open)o.close()});try{d.showModal()}catch(_){d.setAttribute("open","")}d.scrollTop=0;return true};
 document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-open]");if(b){openD(b.dataset.open);return}
+  const b=e.target.closest("[data-open]");if(b){const id=b.dataset.open;if(b.closest(".dock")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){carinho(b);setTimeout(()=>openD(id),280)}else openD(id);return}
   const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href").length>1&&openD(a.getAttribute("href").slice(1)))e.preventDefault();
 });
 dlgs.forEach(d=>{d.querySelector(".x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()})});
