@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dra. Mariana Estética</title>
-<meta name="claude:search" content="Página de divulgação de uma médica que atua em estética facial que aplica toxina botulínica (botox). Capa e galeria ficam na página; sobre, como funciona, agendamento, pagamento e dúvidas abrem em painéis por um menu flutuante. Mostra sobre a profissional, áreas tratadas, vídeo da aplicação na capa, galeria com fotos do consultório e do atendimento, como funciona, agendamento pelo WhatsApp e formas de pagamento por Pix e cartão de crédito, com botão flutuante de WhatsApp. Visual delicado em degradê lilás e rosa, com selos sobre a foto e cartões com sombra suave, como um cartão de clínica de estética.">
+<meta name="claude:search" content="Página de divulgação de uma médica que atua em estética facial que aplica toxina botulínica (botox). Capa e galeria ficam na página; sobre, como funciona, agendamento, pagamento e dúvidas abrem em painéis por um menu flutuante. Mostra sobre a profissional, áreas tratadas, vídeo da aplicação em tela cheia na capa, galeria com fotos do consultório e do atendimento, como funciona, agendamento pelo WhatsApp e formas de pagamento por Pix e cartão de crédito, com botão flutuante de WhatsApp. Visual delicado em degradê lilás e rosa, com selos sobre a foto e cartões com sombra suave, como um cartão de clínica de estética.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -198,6 +198,22 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
 @media(min-width:900px){dialog.sheet{margin:auto;border-radius:26px}}
 @media(max-width:600px){.dock button{min-width:0;flex:1 1 0;padding:4px 6px;font-size:12px}.dock{width:calc(100% - 20px)}}
 @media(prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
+
+/* capa em tela cheia */
+.hero.full{position:relative;isolation:isolate;min-height:min(92svh,820px);display:flex;align-items:flex-end;padding:0;overflow:hidden;background:#2a1636}
+.hero.full::before,.hero.full::after{display:none}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,12,45,.3) 0%,rgba(30,12,45,.05) 30%,rgba(48,16,60,.78) 66%,rgba(48,16,60,.96) 100%)}
+.hero.full .txt{width:100%;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 112px;color:#fff}
+.hero.full h1{color:#fff;max-width:14ch}
+.hero.full .lead{color:#f5e6f7;max-width:44ch}
+.hero.full .tag{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.hero.full .facts{color:#ecd9f2}
+.hero.full .facts>div{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+.hero.full .facts b{color:#fff}
+.hero.full .som{top:14px;right:14px;left:auto;bottom:auto;transform:none;z-index:2}
+@media(min-width:900px){.bgv{object-position:50% 25%}.hero.full .txt{padding-bottom:120px}}
+@media(max-width:600px){.hero.full{min-height:88svh}.hero.full .facts{gap:8px}.hero.full .facts>div{flex:1 1 30%;padding:8px 10px;font-size:12.5px}.hero.full .facts b{font-size:15px}}
 [hidden]{display:none!important}
 @media(max-width:600px){.navag,.footag{display:none!important}.logo{font-size:20px}}
 </style>
@@ -207,7 +223,10 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
   <a class="logo" href="#inicio" data-f="nome">Dra. Mariana · Estética Facial</a>
 </div></nav>
 
-<header class="hero band" id="inicio"><div class="in">
+<header class="hero full" id="inicio">
+  <video class="bgv" src="fotos/video-aplicacao.mp4" poster="fotos/video-capa.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vídeo da Dra. Mariana fazendo uma aplicação"></video>
+  <div class="shade"></div>
+  <button type="button" class="som" id="som">Ativar som</button>
   <div class="txt">
     <div class="tag"><i></i>Atendimento médico individualizado</div>
     <h1>Toxina botulínica com naturalidade</h1>
@@ -218,12 +237,7 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
       <div><b>Pix ou cartão</b>formas de pagamento</div>
     </div>
   </div>
-  <div class="fig">
-    <div class="badge b2"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Atendimento médico</b>avaliação individualizada</span></div>
-    <div class="badge b1"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></span><span><b>Retorno incluído</b>após cerca de 15 dias</span></div>
-    <div class="arch"><video src="fotos/video-aplicacao.mp4" poster="fotos/video-capa.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vídeo da Dra. Mariana fazendo uma aplicação"></video><button type="button" class="som" id="som" >Ativar som</button></div>
-  </div>
-</div></header>
+</header>
 <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wv" x1="0" x2="1"><stop offset="0" stop-color="light-dark(#e6d3fb,#3a2352)" style="stop-color:var(--soft)"/><stop offset="1" style="stop-color:light-dark(#fdd3e3,#5a2440)"/></linearGradient></defs><path d="M0 0h1440v18c-240 40-480 40-720 14S240 0 0 30Z" fill="url(#wv)"/></svg>
 
 <dialog class="sheet " id="sobre" aria-label="Sobre a Dra. Mariana"><div class="shead"><b>Sobre a Dra. Mariana</b><button type="button" class="x" aria-label="Fechar">Fechar</button></div><div class="in two">
@@ -381,7 +395,7 @@ document.getElementById("f").addEventListener("submit",e=>{
   const l=document.createElement("a");l.href=url;l.target="_blank";l.rel="noopener";l.textContent="Se o WhatsApp não abriu, toque aqui.";fb.appendChild(l);
 });
 
-const vv=document.querySelector(".arch video"),sb=document.getElementById("som");
+const vv=document.querySelector(".hero video"),sb=document.getElementById("som");
 if(vv&&sb)sb.addEventListener("click",()=>{vv.muted=!vv.muted;sb.textContent=vv.muted?"Ativar som":"Tirar som";if(vv.paused)vv.play().catch(()=>{})});
 const dlgs=[...document.querySelectorAll("dialog.sheet")];
 const openD=id=>{const d=document.getElementById(id);if(!d||d.tagName!=="DIALOG")return false;dlgs.forEach(o=>{if(o!==d&&o.open)o.close()});try{d.showModal()}catch(_){d.setAttribute("open","")}d.scrollTop=0;return true};
