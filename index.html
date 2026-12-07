@@ -205,8 +205,6 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
 <body>
 <nav><div class="in">
   <a class="logo" href="#inicio" data-f="nome">Dra. Mariana · Estética Facial</a>
-  <div class="links"><a href="#sobre">Sobre</a><a href="#como">Tratamento</a><a href="#fotos">Galeria</a><a href="#pagamento">Pagamento</a><a href="#duvidas">Dúvidas</a></div>
-  <a class="btn navag" href="#agendar" style="min-height:42px;padding:0 18px;font-size:15px">Agendar</a>
 </div></nav>
 
 <header class="hero band" id="inicio"><div class="in">
@@ -214,10 +212,6 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
     <div class="tag"><i></i>Atendimento médico individualizado</div>
     <h1>Toxina botulínica com naturalidade</h1>
     <p class="lead">Tratamento das linhas de expressão com avaliação médica individualizada e consulta de retorno incluída.</p>
-    <div class="cta">
-      <a class="btn" id="wa1" href="#">Agendar consulta</a>
-      <a class="btn ghost" href="#como">Conhecer o tratamento</a>
-    </div>
     <div class="facts">
       <div><b>15 a 30 min</b>duração da aplicação</div>
       <div><b>4 a 6 meses</b>duração média do efeito</div>
@@ -322,7 +316,6 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
 <footer class="band" style="padding-block:36px 120px"><div class="in">
   <div><div class="logo" data-f="nome" style="margin-bottom:6px">Dra. Mariana · Estética Facial</div><span data-f="cidade">Cidade, bairro</span></div>
   <div>WhatsApp: <span class="nw" data-f="telVisivel">(11) 95555-0123</span><br><span data-f="instagram">Instagram: @mari.estetica</span></div>
-  <a class="btn footag" id="wa2" href="#">Agendar consulta</a>
 </div>
 
 </footer>
@@ -356,10 +349,8 @@ const temWa=/^\d{10,15}$/.test(C.whats);
 if(!C.pix){document.getElementById("pix").textContent="Chave Pix em breve";document.getElementById("pix").hidden=false;document.getElementById("cp").hidden=true}
 const wa=t=>temWa?"https://wa.me/"+C.whats+"?text="+encodeURIComponent(t):"#agendar";
 const hi="Olá, Dra. Mariana. Gostaria de informações sobre o tratamento com toxina botulínica.";
-document.getElementById("wa1").href=wa(hi);
-document.getElementById("wa2").href=wa(hi);
 document.getElementById("wa3").href=wa(hi);
-["wa1","wa2","wa3"].forEach(id=>{const a=document.getElementById(id);if(temWa){a.target="_blank";a.rel="noopener"}});
+["wa3"].forEach(id=>{const a=document.getElementById(id);if(temWa){a.target="_blank";a.rel="noopener"}});
 
 const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg>';
 const track=document.getElementById("track");
