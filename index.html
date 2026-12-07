@@ -199,13 +199,14 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
 @media(max-width:600px){.dock button{min-width:0;flex:1 1 0;padding:4px 6px;font-size:12px}.dock{width:calc(100% - 20px)}}
 @media(prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
 [hidden]{display:none!important}
+@media(max-width:600px){.navag,.footag{display:none!important}.logo{font-size:20px}}
 </style>
 </head>
 <body>
 <nav><div class="in">
   <a class="logo" href="#inicio" data-f="nome">Dra. Mariana · Estética Facial</a>
   <div class="links"><a href="#sobre">Sobre</a><a href="#como">Como funciona</a><a href="#fotos">Fotos</a><a href="#pagamento">Pagamento</a><a href="#duvidas">Dúvidas</a></div>
-  <a class="btn" href="#agendar" style="min-height:42px;padding:0 18px;font-size:15px">Agendar</a>
+  <a class="btn navag" href="#agendar" style="min-height:42px;padding:0 18px;font-size:15px">Agendar</a>
 </div></nav>
 
 <header class="hero band" id="inicio"><div class="in">
@@ -321,7 +322,7 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
 <footer class="band" style="padding-block:36px 120px"><div class="in">
   <div><div class="logo" data-f="nome" style="margin-bottom:6px">Dra. Mariana · Estética Facial</div><span data-f="cidade">Cidade, bairro</span></div>
   <div>WhatsApp: <span class="nw" data-f="telVisivel">(11) 95555-0123</span><br><span data-f="instagram">Instagram: @mari.estetica</span></div>
-  <a class="btn" id="wa2" href="#">Agendar agora</a>
+  <a class="btn footag" id="wa2" href="#">Agendar agora</a>
 </div>
 
 </footer>
