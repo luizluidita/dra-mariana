@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Mariana Estética</title>
+<meta name="claude:search" content="Página de divulgação de uma médica que atua em estética facial que aplica toxina botulínica (botox). Capa e galeria ficam na página; sobre, como funciona, agendamento, pagamento e dúvidas abrem em painéis por um menu flutuante. Mostra sobre a profissional, áreas tratadas, vídeo da aplicação na capa, galeria com fotos do consultório e do atendimento, como funciona, agendamento pelo WhatsApp e formas de pagamento por Pix e cartão de crédito, com botão flutuante de WhatsApp. Visual delicado em degradê lilás e rosa, com selos sobre a foto e cartões com sombra suave, como um cartão de clínica de estética.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, delicada e calma: confiança e cuidado
+   IDEA o cartão de visita de uma clínica de estética em degradê lilás e rosa, um traço fino
+   PICTURE perfil de rosto em traço único sobre um grande círculo rosé, com pontos de aplicação
+   COLOUR fundo branco, degradês lilás #e6d3fb a rosa #fdd3e3, tinta roxa #4b2266, acento rosa #d63384
+   TYPE Marcellus (títulos) + Jost (texto)
+   LAYOUT laptop: título e botões à esquerda, rosto grande à direita sangrando; celular: título, rosto, botões */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#35184a,#f6eafb);--soft:light-dark(#ecdcfb,#36214a);--soft2:light-dark(#f8f0fd,#24162f);--wine:light-dark(#4b2266,#e3c9f7);--acc:light-dark(#d63384,#ff8cc6);--mut:light-dark(#6e4f86,#cdb3de);--line:light-dark(#e2cdf3,#4e3466);--onacc:light-dark(#ffffff,#1a1024);--lil:light-dark(#c9a7f0,#5b3a85);--rosa:light-dark(#f8b6d4,#8a3462);--grad:linear-gradient(135deg,light-dark(#e6d3fb,#3a2352) 0%,light-dark(#f3d4f0,#4a2347) 50%,light-dark(#fdd3e3,#5a2440) 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,68px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{font-family:Marcellus,serif;font-size:22px;text-decoration:none;margin-right:auto;color:var(--wine)}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav .links a{text-decoration:none;padding:6px 0}
+nav .links a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer;background:linear-gradient(120deg,light-dark(#9b5de5,#b98cf0),var(--acc));color:var(--onacc)}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.hero{background:var(--grad);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p.lead{font-size:19px;margin:18px 0 26px;color:var(--wine)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font-size:15px;color:var(--mut)}
+.facts b{display:block;font-size:20px;color:var(--ink);font-weight:500}
+.fig{position:relative;display:grid;place-items:center;padding:24px 0}
+.fig::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--soft2),var(--rosa) 55%,var(--lil));opacity:.9}
+.arch{position:relative;width:min(100%,400px);aspect-ratio:4/5;border-radius:200px 200px 28px 28px;overflow:hidden;border:6px solid light-dark(#fff,#2a1838);box-shadow:0 18px 40px -18px light-dark(#7b3fa8,#000)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.sobrefoto{margin:18px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-width:520px}
+.sobrefoto img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.areas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:0 28px}
+.areas li{padding:14px 0;border-top:1px solid var(--line)}
+.areas b{display:block;font-weight:600}
+.areas span{color:var(--mut);font-size:15px}
+.gal{background:linear-gradient(180deg,var(--soft2),light-dark(#fdeef5,#2b1526))}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.track figure{flex:0 0 min(78%,320px);margin:0;scroll-snap-align:start}
+.ph{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--soft),light-dark(#fbd9e8,#4a2347));display:grid;place-items:center;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:46%;height:auto;color:var(--wine);opacity:.55}
+figcaption{font-size:15px;color:var(--mut);padding-top:8px}
+.galbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font-size:20px;cursor:pointer}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:28px}
+.steps li{position:relative;padding-top:56px}
+.steps li::before{content:attr(data-n);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--grad);color:var(--wine);display:grid;place-items:center;font-family:Marcellus,serif;font-size:20px}
+.steps p{font-size:16px;color:var(--mut)}
+.book{background:linear-gradient(135deg,#5b2a86 0%,#8e3f9e 50%,#c2407f 100%);color:#fff5fb}
+.book .mut{color:#f5dcef}
+form{display:grid;gap:14px;background:var(--bg);color:var(--ink);padding:clamp(20px,3vw,32px);border-radius:22px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input,select,textarea{font:16px Jost,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.err{color:var(--acc);font-size:15px;min-height:1em;margin:0}
+.pays{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pay{border:1.5px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:10px}
+.pay .ic{width:56px;height:56px;border-radius:16px;background:var(--grad);display:grid;place-items:center;color:var(--wine)}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--soft2);border-radius:14px;padding:12px 14px;margin-top:auto}
+.key code{font:600 17px Jost,sans-serif;overflow-wrap:anywhere;flex:1 1 12em}
+.ok{font-size:14px;color:var(--acc);min-height:1em}
+details{border-top:1px solid var(--line);padding:6px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:500;list-style-position:outside}
+details p{color:var(--mut);font-size:16px}
+footer{background:var(--grad);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.note{font-size:14px;color:var(--mut)}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:#25d366;color:#08331a;font:600 16px Jost,sans-serif;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.fab svg{width:26px;height:26px}
+.fab:focus-visible{outline:3px solid #0b6b34;outline-offset:3px}
+@media(max-width:600px){.fab span{display:none}.fab{width:58px;padding:0;justify-content:center}}
+.nw{white-space:nowrap}
+@media(max-width:820px){.hero .in,.two,.pays{grid-template-columns:minmax(0,1fr)}.arch{width:min(100%,320px)}.fig{order:-1}.hero .txt{order:1}}
+@media(max-width:600px){nav .links{display:none}.row{grid-template-columns:minmax(0,1fr)}}
+
+/* refinamentos visuais */
+.hero{position:relative;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.7;pointer-events:none}
+.hero::before{width:420px;height:420px;left:-120px;top:-140px;background:var(--lil)}
+.hero::after{width:360px;height:360px;right:-100px;bottom:-160px;background:var(--rosa)}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);font-size:15px;color:var(--wine);margin-bottom:18px}
+.hero .tag i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:block}
+.facts>div{padding:10px 16px;border-radius:16px;background:color-mix(in srgb,var(--bg) 65%,transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.badge{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.25;box-shadow:0 14px 30px -14px light-dark(#7b3fa8,#000)}
+.badge b{display:block;font-weight:600}
+.badge .dot{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#9b5de5,var(--acc));display:grid;place-items:center;color:#fff;flex:none}
+.badge.b1{left:max(0px,calc(50% - 250px));bottom:24%}
+.badge.b2{right:max(0px,calc(50% - 250px));top:10%}
+.btn{box-shadow:0 10px 22px -12px var(--acc);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px var(--acc)}
+.btn.ghost{box-shadow:none;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.areas li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start}
+.areas li::before{content:"";grid-row:span 2;width:12px;height:12px;margin-top:7px;border-radius:50%;background:linear-gradient(135deg,#9b5de5,var(--acc));box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 14%,transparent)}
+.sobrefoto{box-shadow:0 20px 40px -24px light-dark(#7b3fa8,#000);border:5px solid light-dark(#fff,#2a1838)}
+.ph{box-shadow:0 18px 34px -22px light-dark(#7b3fa8,#000);transition:transform .35s}
+.ph img{transition:transform .6s}
+.track figure:hover .ph img{transform:scale(1.05)}
+.steps{counter-reset:s}
+.steps li::after{content:"";position:absolute;top:21px;left:54px;right:-14px;height:2px;background:linear-gradient(90deg,var(--lil),var(--rosa));opacity:.7}
+.steps li:last-child::after{display:none}
+.steps li::before{color:var(--wine);box-shadow:0 8px 18px -10px light-dark(#7b3fa8,#000)}
+.pay{background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,var(--lil),var(--rosa)) border-box;border:2px solid transparent;box-shadow:0 18px 36px -26px light-dark(#7b3fa8,#000)}
+details summary{font-size:18px}
+details[open] summary{color:var(--acc)}
+.book form,#agbox{box-shadow:0 24px 50px -24px rgba(30,0,40,.55)}
+.wave{display:block;width:100%;height:56px;margin-top:-1px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .txt>*,.hero .arch,.badge{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}.hero .txt>*:nth-child(4){animation-delay:.24s}.hero .txt>*:nth-child(5){animation-delay:.32s}
+.hero .arch{animation-delay:.15s}.badge.b1{animation-delay:.5s}.badge.b2{animation-delay:.65s}
+@media(prefers-reduced-motion:reduce){.hero .txt>*,.hero .arch,.badge{animation:none}.btn,.ph img{transition:none}}
+@media(max-width:820px){.steps li::after{display:none}.badge.b1{left:4%}.badge.b2{right:4%}}
+@media(max-width:600px){.badge{font-size:13px;padding:8px 12px}.badge .dot{width:30px;height:30px}.facts>div{flex:1 1 40%}}
+.vgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.vid{margin:0}
+.vgrid .steps li::after{display:none}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;display:block;background:var(--soft);border:5px solid light-dark(#fff,#2a1838);box-shadow:0 24px 50px -26px light-dark(#7b3fa8,#000)}
+.vgrid .steps{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+@media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}.vid{max-width:300px;margin-inline:auto}}
+
+/* compacto */
+.band{padding-block:clamp(28px,3.5vw,48px)}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:10px}
+.hero p.lead{margin:12px 0 20px}
+.hero .tag{margin-bottom:12px}
+.facts{margin-top:20px}
+.fig{padding:8px 0}
+.arch{width:min(100%,340px);aspect-ratio:9/14}
+.arch video{width:100%;height:100%;object-fit:cover;display:block}
+.som{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.88);color:#4b2266;font:600 14px Jost,sans-serif;cursor:pointer}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:8px 14px;border-radius:999px;background:var(--grad);font-size:15px;color:var(--wine);border:1px solid var(--line)}
+.track figure{flex:0 0 min(46%,230px)}
+.galbar{margin-bottom:14px}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.steps li{padding-top:50px}
+.steps p{margin:4px 0 0;font-size:15px}
+.steps h3{font-size:20px}
+.pay{padding:20px;gap:6px}
+.pay p{margin:0;font-size:16px}
+.pay .ic{width:44px;height:44px;border-radius:12px}
+.pay .ic svg{width:24px;height:24px}
+form{gap:10px;padding:clamp(18px,2.5vw,26px)}
+details{padding:0}
+summary{padding:10px 0}
+@media(max-width:820px){.arch{width:min(100%,250px)}.badge.b1{left:2%}.badge.b2{right:2%}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.facts>div{padding:8px 12px}.facts b{font-size:17px}.track figure{flex-basis:44%}}
+
+/* menu flutuante e painéis */
+.dock{position:fixed;top:auto;height:auto;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:8;display:flex;gap:2px;padding:6px;border-radius:22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 16px 36px -14px light-dark(#7b3fa8,#000);width:max-content;max-width:calc(100% - 24px)}
+.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;min-height:54px;padding:4px 10px;border:0;border-radius:16px;background:transparent;color:var(--wine);font:500 13px Jost,sans-serif;cursor:pointer}
+.dock button svg{width:22px;height:22px}
+.dock button:hover{background:var(--soft2)}
+.dock button.hot{background:linear-gradient(120deg,#9b5de5,var(--acc));color:#fff}
+.dock button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.fab{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 78px)}
+dialog.sheet{width:min(760px,100%);max-width:100%;max-height:86vh;max-height:86dvh;margin:auto auto 0;padding:0;border:0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.sheet.book{background:linear-gradient(135deg,#5b2a86 0%,#8e3f9e 50%,#c2407f 100%);color:#fff5fb}
+dialog.sheet[open]{animation:sheetup .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
+.shead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,18px);background:inherit;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.shead b{font:400 22px Marcellus,serif}
+.x{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 14px Jost,sans-serif;cursor:pointer}
+.sheet .in{padding:18px max(4vw,18px) 28px}
+.sheet .in>h2,.sheet .in>div>h2{display:none}
+.sheet .two{grid-template-columns:minmax(0,1fr);gap:18px}
+.sheet .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet .steps li::after{display:none}
+@media(min-width:900px){dialog.sheet{margin:auto;border-radius:26px}}
+@media(max-width:600px){.dock button{min-width:0;flex:1 1 0;padding:4px 6px;font-size:12px}.dock{width:calc(100% - 20px)}}
+@media(prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#inicio" data-f="nome">Dra. Mariana · Estética Facial</a>
+  <div class="links"><a href="#sobre">Sobre</a><a href="#como">Como funciona</a><a href="#fotos">Fotos</a><a href="#pagamento">Pagamento</a><a href="#duvidas">Dúvidas</a></div>
+  <a class="btn" href="#agendar" style="min-height:42px;padding:0 18px;font-size:15px">Agendar</a>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="in">
+  <div class="txt">
+    <div class="tag"><i></i>Atendimento médico com hora marcada</div>
+    <h1>Botox com leveza e naturalidade</h1>
+    <p class="lead">Suavize linhas de expressão sem perder o seu jeito de sorrir. Avaliação individual e retorno incluso.</p>
+    <div class="cta">
+      <a class="btn" id="wa1" href="#">Chamar no WhatsApp</a>
+      <a class="btn ghost" href="#agendar">Ver horários</a>
+    </div>
+    <div class="facts">
+      <div><b>15 a 30 min</b>de aplicação</div>
+      <div><b>4 a 6 meses</b>de efeito, em média</div>
+      <div><b>Pix ou cartão</b>de crédito</div>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="badge b2"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Médica</b>cuidado em cada detalhe</span></div>
+    <div class="badge b1"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></span><span><b>Retorno incluso</b>em cerca de 15 dias</span></div>
+    <div class="arch"><video src="fotos/video-aplicacao.mp4" poster="fotos/video-capa.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vídeo da Dra. Mariana fazendo uma aplicação"></video><button type="button" class="som" id="som" >Ativar som</button></div>
+  </div>
+</div></header>
+<svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wv" x1="0" x2="1"><stop offset="0" stop-color="light-dark(#e6d3fb,#3a2352)" style="stop-color:var(--soft)"/><stop offset="1" style="stop-color:light-dark(#fdd3e3,#5a2440)"/></linearGradient></defs><path d="M0 0h1440v18c-240 40-480 40-720 14S240 0 0 30Z" fill="url(#wv)"/></svg>
+
+<dialog class="sheet " id="sobre" aria-label="Sobre mim"><div class="shead"><b>Sobre mim</b><button type="button" class="x" aria-label="Fechar">Fechar</button></div><div class="in two">
+  <div>
+    <h2>Sobre mim</h2>
+    <p>Olá, eu sou a <span data-f="nomeCurto">Mariana</span>. Sou médica e atuo em estética facial. Antes de cada aplicação conversamos com calma para o resultado ficar bonito e natural, respeitando os traços do seu rosto.</p>
+    <p class="note"><span data-f="registro"></span> <span data-f="cidade"></span></p>
+  </div>
+  <div>
+    <h3 style="margin-bottom:10px">Áreas tratadas</h3>
+    <ul class="chips"><li>Testa</li><li>Entre as sobrancelhas</li><li>Pés de galinha</li><li>Sorriso gengival</li><li>Bruxismo</li><li>Prevenção</li></ul>
+  </div>
+</div></dialog>
+
+<section class="band gal" id="fotos"><div class="in">
+  <div class="galbar">
+    <div><h2 style="margin:0">Fotos</h2><p class="note" style="margin:4px 0 0">O consultório e o dia a dia do atendimento.</p></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Foto anterior">‹</button><button type="button" id="next" aria-label="Próxima foto">›</button></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Galeria de fotos"></div>
+</div></section>
+
+<dialog class="sheet " id="como" aria-label="Como funciona"><div class="shead"><b>Como funciona</b><button type="button" class="x" aria-label="Fechar">Fechar</button></div><div class="in">
+  <h2>Como funciona</h2>
+  <ol class="steps">
+    <li data-n="1"><h3>Avaliação</h3><p>Conversamos sobre o que você quer suavizar.</p></li>
+    <li data-n="2"><h3>Aplicação</h3><p>Agulha bem fina, de 15 a 30 minutos.</p></li>
+    <li data-n="3"><h3>Resultado</h3><p>Começa em 3 a 5 dias, completo em cerca de 15.</p></li>
+    <li data-n="4"><h3>Retorno</h3><p>Em cerca de 15 dias, para ajustes se preciso.</p></li>
+  </ol>
+</div></dialog>
+
+<dialog class="sheet book" id="agendar" aria-label="Agendar"><div class="shead"><b>Agendar</b><button type="button" class="x" aria-label="Fechar">Fechar</button></div><div class="in two">
+  <div>
+    <h2>Agende seu horário</h2>
+    <p>Preencha e a mensagem vai pronta para o meu WhatsApp. Eu confirmo o horário por lá.</p>
+    <p class="mut" style="font-size:16px">Atendimento: <span data-f="horario">segunda a sábado, com hora marcada</span><br>WhatsApp: <span class="nw" data-f="telVisivel">(11) 95555-0123</span></p>
+  </div>
+  <div>
+  <div id="agbox" hidden style="background:var(--bg);color:var(--ink);padding:clamp(20px,3vw,32px);border-radius:22px;margin-bottom:16px"><h3 style="margin-bottom:8px">Veja os horários livres</h3><p style="font-size:16px;color:var(--mut)">Escolha o dia e a hora na agenda. O horário fica reservado para você na hora e some para as outras clientes.</p><a class="btn" id="aglink" href="#" target="_blank" rel="noopener">Escolher meu horário</a></div>
+  <form id="f" novalidate>
+    <div class="row">
+      <label for="nome">Seu nome<input id="nome" autocomplete="name" required></label>
+      <label for="proc">Procedimento<select id="proc">
+        <option>Avaliação</option><option>Testa</option><option>Glabela</option><option>Pés de galinha</option><option>Full face (3 áreas)</option><option>Sorriso gengival</option><option>Bruxismo</option><option>Retorno</option>
+      </select></label>
+    </div>
+    <div class="row">
+      <label for="dia">Dia de preferência<input id="dia" type="date"></label>
+      <label for="per">Período<select id="per"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Qualquer horário</option></select></label>
+    </div>
+    <label for="pg">Forma de pagamento<select id="pg"><option>Pix</option><option>Cartão de crédito</option><option>Ainda não sei</option></select></label>
+    <input id="obs" type="hidden" value="">
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+    <p class="note" style="margin:0" id="fallback"></p>
+  </form>
+  </div>
+</div></dialog>
+
+<dialog class="sheet " id="pagamento" aria-label="Pagamento"><div class="shead"><b>Pagamento</b><button type="button" class="x" aria-label="Fechar">Fechar</button></div><div class="in">
+  <h2>Formas de pagamento</h2>
+  <div class="pays">
+    <div class="pay">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z"/><path d="M8 12h8M12 8v8"/></svg></div>
+      <h3>Pix</h3>
+      <p>Na hora e sem taxa. Mande o comprovante no WhatsApp.</p>
+      <div class="key"><span class="note" style="flex:0 0 auto">Chave</span><code id="pix" data-f="pix">mari.estetica@exemplo.com</code><button class="btn ghost" type="button" id="cp" style="min-height:44px">Copiar</button></div>
+      <div class="ok" id="ok" aria-live="polite"></div>
+    </div>
+    <div class="pay">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></div>
+      <h3>Cartão de crédito</h3>
+      <p>Principais bandeiras, na maquininha, no dia do atendimento.</p>
+      <p data-f="parcelas">Parcelamento: consulte as condições pelo WhatsApp.</p>
+    </div>
+  </div>
+</div></dialog>
+
+<dialog class="sheet " id="duvidas" aria-label="Dúvidas"><div class="shead"><b>Dúvidas</b><button type="button" class="x" aria-label="Fechar">Fechar</button></div><div class="in two">
+  <h2 style="font-size:clamp(26px,3vw,34px)">Dúvidas frequentes</h2>
+  <div>
+    <details><summary>Dói?</summary><p>A agulha é muito fina. A maioria das pessoas sente apenas uma picadinha rápida em cada ponto.</p></details>
+    <details><summary>Vou ficar com o rosto "congelado"?</summary><p>Não é esse o objetivo. A dose é pensada para suavizar as linhas mantendo a expressão natural.</p></details>
+    <details><summary>Quais os cuidados depois?</summary><p>Nas primeiras 4 horas, evite deitar e massagear o rosto. No dia, evite exercícios intensos, sauna e sol forte.</p></details>
+    <details><summary>Quem não pode fazer?</summary><p>Gestantes, lactantes e pessoas com algumas doenças neuromusculares. Na avaliação conversamos sobre o seu caso.</p></details>
+  </div>
+</div></dialog>
+
+<footer class="band" style="padding-block:36px 120px"><div class="in">
+  <div><div class="logo" data-f="nome" style="margin-bottom:6px">Dra. Mariana · Estética Facial</div><span data-f="cidade">Cidade, bairro</span></div>
+  <div>WhatsApp: <span class="nw" data-f="telVisivel">(11) 95555-0123</span><br><span data-f="instagram">Instagram: @mari.estetica</span></div>
+  <a class="btn" id="wa2" href="#">Agendar agora</a>
+</div>
+
+</footer>
+
+<div class="dock" role="navigation" aria-label="Menu"><button type="button" data-open="sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Sobre</button><button type="button" data-open="como"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/></svg>Como é</button><button type="button" data-open="agendar" class="hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agendar</button><button type="button" data-open="pagamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/></svg>Pagamento</button><button type="button" data-open="duvidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Dúvidas</button></div>
+<a class="fab" id="wa3" href="#" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Agendar</span></a>
+<script>
+{
+const C={
+  nome:"Dra. Mariana · Estética Facial",
+  nomeCurto:"Mariana",
+  whats:"",
+  telVisivel:"em breve",
+  pix:"",
+  cidade:"",
+  registro:"",
+  instagram:"",
+  horario:"segunda a sábado, com hora marcada",
+  agenda:"",
+  parcelas:"Parcelamento: consulte as condições pelo WhatsApp.",
+  fotos:[
+    {src:"fotos/aplicacao.jpg",leg:"Aplicação com técnica e cuidado"},
+    {src:"fotos/consulta.jpg",leg:"Avaliação e termo de consentimento"},
+    {src:"fotos/preparo.jpg",leg:"Preparo do produto na hora"},
+    {src:"fotos/treino.jpg",leg:"Treino prático da técnica"}
+  ]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-f]").forEach(el=>{const v=C[el.dataset.f];if(typeof v==="string"){el.textContent=v;if(!v)el.hidden=true}});
+const temWa=/^\d{10,15}$/.test(C.whats);
+if(!C.pix){document.getElementById("pix").textContent="Chave Pix em breve";document.getElementById("pix").hidden=false;document.getElementById("cp").hidden=true}
+const wa=t=>temWa?"https://wa.me/"+C.whats+"?text="+encodeURIComponent(t):"#agendar";
+const hi="Olá, "+C.nomeCurto+"! Vi sua página e gostaria de saber mais sobre o botox.";
+document.getElementById("wa1").href=wa(hi);
+document.getElementById("wa2").href=wa(hi);
+document.getElementById("wa3").href=wa(hi);
+["wa1","wa2","wa3"].forEach(id=>{const a=document.getElementById(id);if(temWa){a.target="_blank";a.rel="noopener"}});
+
+const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg>';
+const track=document.getElementById("track");
+track.innerHTML=C.fotos.map(f=>'<figure><div class="ph">'+(f.src?'<img src="'+esc(f.src)+'" alt="'+esc(f.leg)+'" loading="lazy">':cam)+'</div><figcaption>'+esc(f.leg)+'</figcaption></figure>').join("");
+if(/^https:\/\//.test(C.agenda)){document.getElementById("aglink").href=C.agenda;document.getElementById("agbox").hidden=false;document.querySelector("#f button[type=submit]").textContent="Prefiro combinar pelo WhatsApp"}
+const go=d=>{const w=track.firstElementChild?track.firstElementChild.getBoundingClientRect().width+16:300;track.scrollBy({left:d*w,behavior:"smooth"})};
+document.getElementById("prev").onclick=()=>go(-1);
+document.getElementById("next").onclick=()=>go(1);
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
+
+const d=new Date();d.setDate(d.getDate()+1);
+const iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const dia=document.getElementById("dia");dia.min=iso(d);
+
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=document.getElementById("nome").value.trim();
+  const err=document.getElementById("err");
+  if(!n){err.textContent="Escreva seu nome para eu saber quem é.";document.getElementById("nome").focus();return}
+  err.textContent="";
+  let dt="";if(dia.value){const[y,m,dd]=dia.value.split("-");dt=dd+"/"+m+"/"+y}
+  const v=id=>document.getElementById(id).value;
+  const msg="Olá, "+C.nomeCurto+"! Gostaria de agendar.\n\nNome: "+n+"\nProcedimento: "+v("proc")+"\nDia: "+(dt||"a combinar")+"\nPeríodo: "+v("per")+"\nPagamento: "+v("pg")+(v("obs").trim()?"\nObs.: "+v("obs").trim():"");
+  if(!temWa){err.textContent="O agendamento pelo WhatsApp estará disponível em breve.";return}
+  const url=wa(msg);
+  const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  const fb=document.getElementById("fallback");fb.textContent="";
+  const l=document.createElement("a");l.href=url;l.target="_blank";l.rel="noopener";l.textContent="Se o WhatsApp não abriu, toque aqui.";fb.appendChild(l);
+});
+
+const vv=document.querySelector(".arch video"),sb=document.getElementById("som");
+if(vv&&sb)sb.addEventListener("click",()=>{vv.muted=!vv.muted;sb.textContent=vv.muted?"Ativar som":"Tirar som";if(vv.paused)vv.play().catch(()=>{})});
+const dlgs=[...document.querySelectorAll("dialog.sheet")];
+const openD=id=>{const d=document.getElementById(id);if(!d||d.tagName!=="DIALOG")return false;dlgs.forEach(o=>{if(o!==d&&o.open)o.close()});try{d.showModal()}catch(_){d.setAttribute("open","")}d.scrollTop=0;return true};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-open]");if(b){openD(b.dataset.open);return}
+  const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href").length>1&&openD(a.getAttribute("href").slice(1)))e.preventDefault();
+});
+dlgs.forEach(d=>{d.querySelector(".x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()})});
+document.getElementById("cp").addEventListener("click",async()=>{
+  const ok=document.getElementById("ok");
+  try{await navigator.clipboard.writeText(C.pix);ok.textContent="Chave Pix copiada."}
+  catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById("pix"));const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent="Chave selecionada. Use copiar do seu aparelho."}
+});
+}
+</script>
+</body>
+</html>
