@@ -203,11 +203,15 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
 .hero.full{position:relative;isolation:isolate;min-height:min(92svh,820px);display:flex;align-items:flex-end;padding:0;overflow:hidden;background:#2a1636}
 .hero.full::before,.hero.full::after{display:none}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
-.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,12,45,.35) 0%,rgba(30,12,45,.15) 18%,rgba(40,14,52,.62) 38%,rgba(44,14,56,.86) 58%,rgba(40,12,50,.96) 100%)}
-.hero.full h1,.hero.full .lead,.hero.full .tag{text-shadow:0 2px 14px rgba(20,5,30,.6),0 1px 2px rgba(20,5,30,.5)}
-.hero.full .facts>div{background:rgba(30,10,42,.5);backdrop-filter:blur(8px)}
-.hero.full .tag{background:rgba(30,10,42,.45)}
-.hero.full .txt{width:100%;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 112px;color:#fff}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,12,45,.3) 0%,rgba(30,12,45,0) 22%,rgba(30,12,45,0) 66%,rgba(48,16,60,.85) 86%,rgba(48,16,60,.97) 100%)}
+.hero.full .txt{padding-bottom:28px}
+.intro{background:linear-gradient(180deg,rgba(48,16,60,1),var(--soft2) 140%);color:#f5e6f7;padding-top:8px}
+.intro .lead{font-size:18px;margin:0 0 18px;color:#f5e6f7;max-width:52ch}
+.intro .facts{margin-top:0;color:#ecd9f2}
+.intro .facts>div{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.intro .facts b{color:#fff}
+:root[data-theme=light] .intro,.intro{background:#30103c}
+.hero.full .txt{width:100%;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 28px;color:#fff}
 .hero.full h1{color:#fff;max-width:14ch}
 .hero.full .lead{color:#f5e6f7;max-width:44ch}
 .hero.full .tag{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
@@ -215,8 +219,8 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
 .hero.full .facts>div{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
 .hero.full .facts b{color:#fff}
 .hero.full .som{top:14px;right:14px;left:auto;bottom:auto;transform:none;z-index:2}
-@media(min-width:900px){.bgv{object-position:50% 25%}.hero.full .txt{padding-bottom:120px}}
-@media(max-width:600px){.hero.full{min-height:88svh}.hero.full .facts{gap:8px}.hero.full .facts>div{flex:1 1 30%;padding:8px 10px;font-size:12.5px}.hero.full .facts b{font-size:15px}}
+@media(min-width:900px){.bgv{object-position:50% 30%}.hero.full .txt{padding-bottom:40px}}
+@media(max-width:600px){.hero.full{min-height:calc(100svh - 160px)}.hero.full .facts{gap:8px}.hero.full .facts>div{flex:1 1 30%;padding:8px 10px;font-size:12.5px}.hero.full .facts b{font-size:15px}}
 
 /* toque carinhoso nos ícones */
 .dock button{position:relative;overflow:visible;transition:transform .18s ease,background .25s}
@@ -244,14 +248,16 @@ dialog::backdrop{background:rgba(40,10,55,.45);backdrop-filter:blur(3px)}
   <div class="txt">
     <div class="tag"><i></i>Atendimento médico individualizado</div>
     <h1>Toxina botulínica com naturalidade</h1>
+  </div>
+</header>
+<section class="intro band"><div class="in">
     <p class="lead">Tratamento das linhas de expressão com avaliação médica individualizada e consulta de retorno incluída.</p>
     <div class="facts">
       <div><b>15 a 30 min</b>duração da aplicação</div>
       <div><b>4 a 6 meses</b>duração média do efeito</div>
       <div><b>Pix ou cartão</b>formas de pagamento</div>
     </div>
-  </div>
-</header>
+</div></section>
 <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wv" x1="0" x2="1"><stop offset="0" stop-color="light-dark(#e6d3fb,#3a2352)" style="stop-color:var(--soft)"/><stop offset="1" style="stop-color:light-dark(#fdd3e3,#5a2440)"/></linearGradient></defs><path d="M0 0h1440v18c-240 40-480 40-720 14S240 0 0 30Z" fill="url(#wv)"/></svg>
 
 <dialog class="sheet " id="sobre" aria-label="Sobre a Dra. Mariana"><div class="shead"><b>Sobre a Dra. Mariana</b><button type="button" class="x" aria-label="Fechar">Fechar</button></div><div class="in two">
